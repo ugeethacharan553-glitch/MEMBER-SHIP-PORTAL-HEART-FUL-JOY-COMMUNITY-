@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Heartful Joy Community Membership Card</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 30px;
+    background: #f0f0f0;
+}
+
+input {
+    padding:10px;
+    width:320px;
+    font-size:16px;
+    margin:10px;
+}
+
+button {
+    padding:10px 20px;
+    font-size:16px;
+    margin-top:10px;
+}
+
+#card {
+    width: 450px;
+    height: 250px;
+    border-radius: 15px;
+    border: 2px solid #4CAF50;
+    margin: 30px auto;
+    padding: 20px;
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    display: none;
+    position: relative;
+    overflow: hidden;
+}
+
+#card img#logo {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+#card img#photo {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+#card h3 {
+    margin-top: 0;
+}
+
+#card h4 {
+    margin: 5px 0 10px 0;
+}
+
+#card p {
+    margin: 3px;
+    font-size: 13px;
+}
+
+#qr-code {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Heartful Joy Community Membership Card</h2>
+
+<input type="text" id="name" placeholder="Enter Full Name"><br>
+<button onclick="generateCard()">Generate Membership Card</button>
+
+<div id="card">
+    <!-- Placeholder Logo -->
+    <img id="logo" src="https://via.placeholder.com/60" alt="Logo">
+    <!-- Placeholder Photo -->
+    <img id="photo" src="https://via.placeholder.com/70" alt="Member Photo">
+    
+    <h3>Heartful Joy Community</h3>
+    <h4>Official Membership ID Card</h4>
+    <hr>
+    <p><strong>Name:</strong> <span id="memberName"></span></p>
+    <p><strong>Membership ID:</strong> <span id="memberID"></span></p>
+    <p><strong>Status:</strong> <span id="memberStatus"></span></p>
+    <p><strong>Date of Issue:</strong> <span id="issueDate"></span></p>
+    <p style="margin-top:8px;font-size:12px;">This is an Official Identity of Heartful Joy Community.</p>
+    
+    <!-- QR Code -->
+    <canvas id="qr-code"></canvas>
+</div>
+
+<button id="downloadBtn" style="display:none;" onclick="downloadCard()">Download Card</button>
+
+<script>
+// Membership data
+const members = {
+"UBBARAPU VENKATA GEETHA CHARAN": { id:"HFJ-0001", status:"Permanent Member" },
+"PUTTANEEDI JAIDEEP VENKATA SAI": { id:"HFJ-0002", status:"Permanent Member" },
+"PUTTANEEDI HARSHITHA": { id:"HFJ-0003", status:"Permanent Member" },
+"VALISETTY JAYALAKSHMI": { id:"HFJ-0004", status:"Permanent Member" },
+"KOTTE CHARANYA": { id:"HFJ-0005", status:"Permanent Member" },
+"KOTTE DINESH VENKATA SAI": { id:"HFJ-0006", status:"Permanent Member" },
+"KOTTE SARITHA": { id:"HFJ-0007", status:"Permanent Member" },
+"PUTTANEEDI RUPA DEVI": { id:"HFJ-0008", status:"Permanent Member" },
+"MARUBOINA LOHITHA": { id:"HFJ-0009", status:"Permanent Member" },
+"MARUBOINA LEELAVATHI": { id:"HFJ-0010", status:"Permanent Member" },
+"BADANABOINA UMA DEVI": { id:"HFJ-0011", status:"Permanent Member" },
+"PUTTANEEDI KOTESWARAMMA": { id:"HFJ-0012", status:"Permanent Member" },
+"VALISETTY VIJAYADURGA": { id:"HFJ-0013", status:"Temporarily Approved (Not Permanent)" }
+};
+
+let currentMemberName="";
+let currentMemberID="";
+let currentStatus="";
+
+function generateCard(){
+    let name = document.getElementById("name").value.toUpperCase();
+    if(members[name]){
+        currentMemberName = name;
+        currentMemberID = members[name].id;
+        currentStatus = members[name].status;
+
+        document.getElementById("memberName").innerText = currentMemberName;
+        document.getElementById("memberID").innerText = currentMemberID;
+        document.getElementById("memberStatus").innerText = currentStatus;
+        document.getElementById("issueDate").innerText = new Date().toLocaleDateString();
+
+        // Show card and download button
+        document.getElementById("card").style.display = "block";
+        document.getElementById("downloadBtn").style.display = "inline-block";
+
+        // Generate QR Code
+        const qr = new QRious({
+            element: document.getElementById('qr-code'),
+            value: `https://heartfuljoycommunity.org/verify?member=${currentMemberID}`,
+            size: 80
+        });
+
+    } else {
+        alert("Member Not Found");
+        document.getElementById("card").style.display = "none";
+        document.getElementById("downloadBtn").style.display = "none";
+    }
+}
+
+function downloadCard(){
+    const card = document.getElementById("card");
+    html2canvas(card).then(canvas => {
+        const link = document.createElement("a");
+        link.download = currentMemberID + "_membership_card.png";
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+</script>
+
+</body>
+</html>
